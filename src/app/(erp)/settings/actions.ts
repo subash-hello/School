@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import { requireAuth, writeAuditLog } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -58,6 +58,7 @@ export async function updateSchoolSettingsAction(input: {
     entityType: "school_settings",
     entityId: id,
   });
+  updateTag("school-settings");
   revalidatePath("/", "layout");
   return { success: true };
 }
@@ -104,6 +105,7 @@ export async function createAcademicYearAction(input: {
     entityType: "academic_years",
     entityId: data.id,
   });
+  updateTag("academic-years");
   revalidatePath("/", "layout");
   return { success: true };
 }
@@ -128,6 +130,7 @@ export async function setActiveAcademicYearAction(id: number) {
     entityType: "academic_years",
     entityId: id,
   });
+  updateTag("academic-years");
   revalidatePath("/", "layout");
   return { success: true };
 }

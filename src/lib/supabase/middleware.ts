@@ -13,6 +13,24 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse;
   }
 
+  const pathname = request.nextUrl.pathname;
+  const isPublicRoute = pathname === "/login" || pathname.startsWith("/api/health");
+
+  // Fast path: if no Supabase auth cookie exists, skip auth check completely
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-"));
+
+  if (!hasAuthCookie) {
+    if (!isPublicRoute) {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = "/login";
+      redirectUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(redirectUrl);
+    }
+    return supabaseResponse;
+  }
+
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll() {
@@ -30,23 +48,20 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Always call getUser() on the server to validate JWT against Supabase Auth
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Fast local JWKS cryptographic verification (~1ms, auto-refreshes expired tokens)
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims ?? null;
 
-  const pathname = request.nextUrl.pathname;
-  const isPublicRoute = pathname === "/login" || pathname.startsWith("/api/health");
-
-  if (!user && !isPublicRoute) {
+  if (!claims && !isPublicRoute) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (user && pathname === "/login") {
-    const role = (user.app_metadata?.role as string | undefined) ?? "parent";
+  if (claims && pathname === "/login") {
+    const appMeta = (claims.app_metadata ?? {}) as Record<string, unknown>;
+    const role = (appMeta.role as string | undefined) ?? "parent";
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = role === "parent" ? "/portal" : "/dashboard";
     return NextResponse.redirect(redirectUrl);
