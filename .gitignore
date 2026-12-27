@@ -25,3 +25,5 @@ supabase/.temp/
 
 # vercel
 .vercel/
+
+.vercel
