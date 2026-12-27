@@ -1027,10 +1027,21 @@ export function ExamsClient({
                 ))}
               </select>
             </div>
-            <button type="button" onClick={() => window.print()} className="erp-btn-secondary">
-              <Printer className="w-3.5 h-3.5" />
-              Print Mark Ledger
-            </button>
+            <div className="flex flex-wrap gap-2">
+              {selectedExamId > 0 && (
+                <Link
+                  href={`/exams/admit-cards/${selectedExamId}?classId=${selectedClassId}&sectionId=${effectiveSectionId}`}
+                  className="erp-btn-secondary"
+                >
+                  <IdCard className="w-3.5 h-3.5" />
+                  Print All Admit Cards
+                </Link>
+              )}
+              <button type="button" onClick={() => window.print()} className="erp-btn-secondary">
+                <Printer className="w-3.5 h-3.5" />
+                Print Mark Ledger
+              </button>
+            </div>
           </div>
 
           <div className="erp-card overflow-x-auto">

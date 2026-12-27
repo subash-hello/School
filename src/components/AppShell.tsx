@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Award,
   Bell,
   BookOpen,
   BookMarked,
@@ -11,6 +12,7 @@ import {
   Calendar,
   ChevronDown,
   ClipboardCheck,
+  ClipboardList,
   FileBarChart2,
   FileText,
   GraduationCap,
@@ -29,6 +31,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { AcademicYear, SchoolSettings, UserProfile } from "@/lib/auth";
 import { ROLE_LABELS, type UserRole } from "@/lib/validation";
 import { FontSizeControl } from "@/components/FontSizeControl";
+import { GlobalSearchModal } from "@/components/GlobalSearchModal";
 
 interface NavItem {
   label: string;
@@ -116,6 +119,18 @@ const NAV_ITEMS: NavItem[] = [
     href: "/transport",
     icon: Bus,
     roles: ["super_admin", "admin", "accountant"],
+  },
+  {
+    label: "Certificates",
+    href: "/certificates",
+    icon: Award,
+    roles: ["super_admin", "admin"],
+  },
+  {
+    label: "Front Desk",
+    href: "/front-desk",
+    icon: ClipboardList,
+    roles: ["super_admin", "admin"],
   },
   {
     label: "Reports",
@@ -316,6 +331,9 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+            {/* Global Quick Search (Ctrl+K) for Staff */}
+            {profile.role !== "parent" && <GlobalSearchModal />}
+
             {/* Academic Year Indicator */}
             <div className="flex items-center gap-1.5 bg-slate-100 border border-slate-300 rounded px-2 py-1 text-xs">
               <span className="text-slate-500 hidden xl:inline">Year:</span>

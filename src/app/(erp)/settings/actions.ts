@@ -295,6 +295,9 @@ export async function deleteAllSampleDataAction() {
 
   // Delete in FK-safe child-to-parent order
   const orderedTables = [
+    "certificates",
+    "visitors",
+    "admission_inquiries",
     "exam_marks",
     "exam_routines",
     "exams",

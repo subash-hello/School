@@ -85,6 +85,10 @@ export function StudentsListClient({
 
         {canManage && (
           <div className="flex flex-wrap items-center gap-2">
+            <Link href="/students/id-cards" className="erp-btn-secondary">
+              <IdCard className="w-3.5 h-3.5" />
+              Bulk ID Cards
+            </Link>
             <Link href="/students/import" className="erp-btn-secondary">
               <FileSpreadsheet className="w-3.5 h-3.5" />
               Import Excel/CSV

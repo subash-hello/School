@@ -317,7 +317,132 @@ async function main() {
     { onConflict: "route_name" }
   );
 
-  console.log("5. Seeded sample notice, event, homework, library book & transport route!");
+  // 6. Seed 7 days of sample attendance + sample payments + sample expenses for live Dashboard charts
+  const sampleDays = [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-27",
+  ];
+  for (let dIdx = 0; dIdx < sampleDays.length; dIdx++) {
+    const dt = sampleDays[dIdx];
+    for (let sIdx = 0; sIdx < enrollments.length; sIdx++) {
+      const enr = enrollments[sIdx];
+      const status =
+        (dIdx + sIdx) % 7 === 0 ? "absent" : (dIdx + sIdx) % 9 === 0 ? "late" : "present";
+      await admin.from("attendance").upsert(
+        {
+          student_id: enr.student_id,
+          academic_year_id: year.id,
+          class_id: cls.id,
+          section_id: sec.id,
+          date_ad: dt,
+          status,
+          is_sample: true,
+        },
+        { onConflict: "student_id,date_ad" }
+      );
+    }
+  }
+
+  // Record 2 sample fee collections (Cash + eSewa) if none exist yet
+  const { count: payCount } = await admin
+    .from("fee_payments")
+    .select("id", { count: "exact", head: true })
+    .eq("is_sample", true);
+  if (!payCount) {
+    const { data: sampleInvs } = await admin
+      .from("fee_invoices")
+      .select("id, student_id, total_amount")
+      .eq("is_sample", true)
+      .order("id", { ascending: true })
+      .limit(2);
+    if (sampleInvs && sampleInvs.length >= 2) {
+      await admin.from("fee_payments").insert([
+        {
+          invoice_id: sampleInvs[0].id,
+          student_id: sampleInvs[0].student_id,
+          academic_year_id: year.id,
+          amount_paid: 4000,
+          fine_paid: 0,
+          payment_mode: "esewa",
+          collector_name: "Principal (Super Admin)",
+          paid_at: "2026-12-20T06:00:00Z",
+          is_sample: true,
+        },
+        {
+          invoice_id: sampleInvs[1].id,
+          student_id: sampleInvs[1].student_id,
+          academic_year_id: year.id,
+          amount_paid: 2500,
+          fine_paid: 0,
+          payment_mode: "cash",
+          collector_name: "Principal (Super Admin)",
+          paid_at: "2026-12-24T06:00:00Z",
+          is_sample: true,
+        },
+      ]);
+      await admin
+        .from("fee_invoices")
+        .update({ paid_amount: 4000, status: "paid" })
+        .eq("id", sampleInvs[0].id);
+      await admin
+        .from("fee_invoices")
+        .update({ paid_amount: 2500, status: "partial" })
+        .eq("id", sampleInvs[1].id);
+    }
+  }
+
+  // Record 2 sample expenses if none exist yet
+  const { count: expCount } = await admin
+    .from("expenses")
+    .select("id", { count: "exact", head: true })
+    .eq("is_sample", true);
+  if (!expCount) {
+    await admin.from("expenses").insert([
+      {
+        voucher_no: "SAMPLE-V01",
+        category: "electricity",
+        title: "SAMPLE - NEA Electricity Bill",
+        amount: 3200,
+        expense_date_ad: "2026-12-18",
+        payment_mode: "bank",
+        is_sample: true,
+      },
+      {
+        voucher_no: "SAMPLE-V02",
+        category: "stationery",
+        title: "SAMPLE - Exam Answer Sheets & Printing",
+        amount: 1800,
+        expense_date_ad: "2026-12-22",
+        payment_mode: "cash",
+        is_sample: true,
+      },
+    ]);
+  }
+
+  // Seed 1 sample inquiry & 1 sample visitor
+  const { count: inqCount } = await admin
+    .from("admission_inquiries")
+    .select("id", { count: "exact", head: true })
+    .eq("is_sample", true);
+  if (!inqCount) {
+    await admin.from("admission_inquiries").insert({
+      student_name: "SAMPLE - Kritika Bhandari",
+      applying_class: "Class 5 (SAMPLE)",
+      guardian_name: "Suresh Bhandari",
+      guardian_phone: "9848333333",
+      previous_school: "Nepalgunj Public School",
+      follow_up_date_ad: "2026-12-29",
+      status: "follow_up",
+      is_sample: true,
+    });
+  }
+
+  console.log("5. Seeded sample notice, event, homework, library, transport, attendance trend, payments, expenses & inquiry!");
 }
 
 main().catch((err) => {
