@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --school-primary: #1b2a4a;
+  --school-accent: #0f766e;
+  --surface-bg: #f4f6f9;
+  --surface-card: #ffffff;
+  --border-subtle: #d8dee6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+}
+
+/* Global Root Font Size Scaling (A- = 14px, A = 16px Normal, A+ = 18px) */
+html {
+  font-size: 16px;
+}
+
+html[data-font-size="sm"] {
+  font-size: 14px;
+}
+
+html[data-font-size="md"] {
+  font-size: 16px;
+}
+
+html[data-font-size="lg"] {
+  font-size: 18px;
+}
+
+html,
+body {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-size: 0.9375rem; /* 15px at 16px normal root */
+}
+
+/* Dense Readable ERP Table Styling (14px minimum at Normal root) */
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem; /* 14px at 16px root */
+}
+
+.erp-table th {
+  background-color: #eef2f6;
+  color: #1f2937;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.erp-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.erp-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Standard ERP Form Controls (rem-scaled) */
+.erp-input,
+.erp-select,
+.erp-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #111827;
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.875rem; /* 14px at 16px root */
+  outline: none;
+}
+
+.erp-input:focus,
+.erp-select:focus,
+.erp-textarea:focus {
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 1px var(--school-primary);
+}
+
+.erp-btn-primary {
+  background-color: var(--school-primary);
+  color: #ffffff;
+  border: 1px solid var(--school-primary);
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.erp-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.erp-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.erp-btn-accent {
+  background-color: var(--school-accent);
+  color: #ffffff;
+  border: 1px solid var(--school-accent);
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.erp-btn-accent:hover {
+  filter: brightness(1.08);
+}
+
+.erp-btn-secondary {
+  background-color: #ffffff;
+  color: #1f2937;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.erp-btn-secondary:hover {
+  background-color: #f3f4f6;
+}
+
+.erp-btn-danger {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.erp-btn-danger:hover {
+  background-color: #991b1b;
+}
+
+.erp-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.25rem;
+}
+
+/* Clean A4 Black & White Print Styles — IMMUNE to A- / A / A+ scaling */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  html[data-font-size="sm"],
+  html[data-font-size="md"],
+  html[data-font-size="lg"] {
+    font-size: 16px !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .erp-card {
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .erp-table {
+    font-size: 11px !important;
+  }
+
+  .erp-table th,
+  .erp-table td {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    padding: 4px 6px !important;
+  }
+}

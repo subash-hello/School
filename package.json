@@ -1,0 +1,33 @@
+{
+  "name": "nepalgunj-school-erp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:bs-date": "node --experimental-strip-types src/lib/bs-date.test.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
+    "exceljs": "4.4.0",
+    "lucide-react": "1.96.0",
+    "nepali-date-converter": "3.4.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "supabase": "^3.8.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}
